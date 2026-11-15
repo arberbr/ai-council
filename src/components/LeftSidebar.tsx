@@ -4,6 +4,7 @@ interface LeftSidebarProps {
   conversations: ConversationSummary[];
   currentConversationId: string | null;
   onSelectConversation: (id: string) => void;
+  onNewConversation: () => void;
   onDeleteConversation: (id: string) => void;
   onHomeClick: () => void;
   isOpen: boolean;

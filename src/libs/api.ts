@@ -7,7 +7,7 @@ import {
   addUserMessage,
   addAssistantMessage,
 } from './storage';
-import { Conversation } from '../types';
+import { AssistantMessage, Conversation } from '../types';
 
 const API_BASE =
   (import.meta as { env: { VITE_REACT_BACKEND_API?: string } }).env
@@ -79,10 +79,10 @@ export const api = {
 
   saveAssistantMessage(
     conversationId: string,
-    stage1: Conversation['messages'][number]['stage1'],
-    stage2: Conversation['messages'][number]['stage2'],
-    stage3: Conversation['messages'][number]['stage3'],
-    metadata: Conversation['messages'][number]['metadata'] = null,
+    stage1: AssistantMessage['stage1'],
+    stage2: AssistantMessage['stage2'],
+    stage3: AssistantMessage['stage3'],
+    metadata: AssistantMessage['metadata'] = null,
   ): Promise<Conversation> {
     try {
       const conv = addAssistantMessage(

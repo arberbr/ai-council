@@ -1,4 +1,4 @@
-import { Conversation, ConversationSummary } from '../types';
+import { AssistantMessage, Conversation, ConversationSummary } from '../types';
 
 const STORAGE_KEY = 'llm-council-conversations';
 
@@ -98,10 +98,10 @@ export function addUserMessage(conversationId: string, content: string): Convers
 
 export function addAssistantMessage(
   conversationId: string,
-  stage1: Conversation['messages'][number]['stage1'],
-  stage2: Conversation['messages'][number]['stage2'],
-  stage3: Conversation['messages'][number]['stage3'],
-  metadata: Conversation['messages'][number]['metadata'] = null,
+  stage1: AssistantMessage['stage1'],
+  stage2: AssistantMessage['stage2'],
+  stage3: AssistantMessage['stage3'],
+  metadata: AssistantMessage['metadata'] = null,
 ): Conversation {
   const conversation = getConversation(conversationId);
   if (!conversation) {

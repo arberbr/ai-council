@@ -5,7 +5,7 @@ import RightSidebar from './components/RightSidebar';
 import ChatInterface from './components/ChatInterface';
 import { api } from './libs/api';
 import { ThemeProvider } from './context/ThemeContext';
-import { Conversation, ConversationSummary } from './types';
+import { AssistantMessage, Conversation, ConversationSummary } from './types';
 
 function App() {
   const { conversationId } = useParams<{ conversationId: string }>();
@@ -140,10 +140,10 @@ function App() {
 
     setIsLoading(true);
 
-    let collectedStage1: Conversation['messages'][number]['stage1'] = null;
-    let collectedStage2: Conversation['messages'][number]['stage2'] = null;
-    let collectedStage3: Conversation['messages'][number]['stage3'] = null;
-    let collectedMetadata: Conversation['messages'][number]['metadata'] = null;
+    let collectedStage1: AssistantMessage['stage1'] = null;
+    let collectedStage2: AssistantMessage['stage2'] = null;
+    let collectedStage3: AssistantMessage['stage3'] = null;
+    let collectedMetadata: AssistantMessage['metadata'] = null;
 
     try {
       let convId = currentConversationId;
